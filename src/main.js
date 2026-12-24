@@ -771,8 +771,9 @@ async function initGame() {
   // ---------------------------------------------------------------------------
   // 7. Menus, sound, keyboard, touch
   // ---------------------------------------------------------------------------
-  let soundOn = false;
+  let soundOn = false, soundChosen = false;
   function setSound(on) {
+    soundChosen = true;
     soundOn = audioSynth.setEnabled ? Boolean(audioSynth.setEnabled(on)) : on;
     if (btnMute) {
       btnMute.classList.toggle('is-muted', !soundOn);
@@ -796,7 +797,7 @@ async function initGame() {
     syncTouchVisibility();
   }
   function startRace() {
-    if (!soundOn) setSound(true);
+    if (!soundChosen) setSound(true);
     applyLevel();
     if (elWelcome) elWelcome.classList.add('hidden');
     syncTouchVisibility();
@@ -809,6 +810,10 @@ async function initGame() {
       fn();
       el.blur();
     });
+  // A touch on Start counts as the first driving input on phones.
+  for (const button of [btnStart, btnRaceAgain]) {
+    button?.addEventListener('pointerdown', e => { touchSeen = e.pointerType === 'touch'; });
+  }
   onClick(btnStart, startRace);
   onClick(btnRaceAgain, startRace);
   onClick(btnFinishMenu, () => {
