@@ -328,5 +328,64 @@
     </div>
 
     <script type="module" src="/src/main.js"></script>
-  </body>
+  <!-- Arcade navigation -->
+<a id="tony-arcade-return" href="https://tonywhite11.github.io/" aria-label="Back to Arcade" title="Back to Arcade">
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l-6 6 6 6M3 10h14"/></svg>
+  <span><span class="arc-wide">Back to </span>Arcade</span>
+</a>
+<style>
+#tony-arcade-return{position:fixed;z-index:2147483646;left:max(6px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));display:inline-flex;align-items:center;justify-content:center;gap:4px;box-sizing:border-box;width:max-content;height:36px;padding:0 10px;border:1px solid #77eff3a8;border-radius:18px;color:#fff;background:#101329f5;box-shadow:0 2px 8px #0005;text-decoration:none;text-transform:none;letter-spacing:normal;white-space:nowrap;font:700 13px/1 system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;pointer-events:auto}
+#tony-arcade-return svg{color:#7dfff2;flex:none}
+#tony-arcade-return:hover,#tony-arcade-return:focus-visible{background:#322458;outline:2px solid #ffd880;outline-offset:1px}
+@media(max-width:1100px),(max-height:500px){#tony-arcade-return .arc-wide{display:none}#tony-arcade-return{font-size:12px;padding:0 8px}}
+</style>
+<script>
+(()=>{
+  const link=document.getElementById('tony-arcade-return');
+  const locations=[[0,0],[1,0],[0,0],[0.5,0],[1,1],[0,1],[1,0.5],[0,0.5]];
+  let drag, moved=false;
+  function place(){
+    const w=innerWidth-link.offsetWidth,h=innerHeight-link.offsetHeight;
+    if(w<1||h<1)return;
+    const positions=innerWidth>1100?[[0,0],...locations]:locations;
+    const free=([x,y])=>{
+      const l=6+x*(w-12),t=6+y*(h-12);
+      for(const dx of [5,link.offsetWidth/2,link.offsetWidth-5]){
+        for(const dy of [6,link.offsetHeight-6]){
+          const node=document.elementFromPoint(l+dx,t+dy);
+          if(node?.closest('button,a,input,select,textarea,[role=button],label,[contenteditable=true]'))return false;
+        }
+      }
+      return true;
+    };
+    link.style.visibility='hidden';
+    const [x,y]=positions.find(free)||positions[0];
+    link.style.left='clamp(env(safe-area-inset-left),'+(6+x*(w-12))+'px,calc(100% - '+link.offsetWidth+'px - env(safe-area-inset-right)))';
+    link.style.top='clamp(env(safe-area-inset-top),'+(6+y*(h-12))+'px,calc(100% - '+link.offsetHeight+'px - env(safe-area-inset-bottom)))';
+    link.style.visibility='';
+  }
+  link.draggable=false;
+  link.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    e.stopPropagation();moved=false;
+    drag=[e.clientX,e.clientY,link.offsetLeft,link.offsetTop];
+    link.setPointerCapture(e.pointerId);
+  });
+  link.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+    if(!moved&&Math.hypot(dx,dy)<9)return;
+    moved=true;
+    link.style.left=Math.max(0,Math.min(innerWidth-link.offsetWidth,drag[2]+dx))+'px';
+    link.style.top=Math.max(0,Math.min(innerHeight-link.offsetHeight,drag[3]+dy))+'px';
+  });
+  link.addEventListener('lostpointercapture',()=>drag=null);
+  link.addEventListener('click',e=>{e.stopPropagation();if(moved&&e.detail)e.preventDefault()});
+  addEventListener('resize',place);
+  addEventListener('load',place,{once:true});
+  place();
+})();
+</script>
+<!-- End arcade navigation -->
+</body>
 </html>
