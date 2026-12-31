@@ -30,7 +30,31 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
-  </head>
+  <style>
+
+.welcome-dialog-overlay .welcome-dialog-card{box-sizing:border-box;max-height:96dvh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+.touch-ui #welcome-dialog-overlay .welcome-controls-grid{display:none}
+.touch-ui #welcome-dialog-overlay .welcome-eyebrow{font-size:0}
+.touch-ui #welcome-dialog-overlay .welcome-eyebrow:after{content:"AUTO GAS · STEER LEFT STICK · PULL DOWN TO BRAKE";font-size:10px;letter-spacing:1px}
+@media(max-height:660px){
+#welcome-dialog-overlay .welcome-dialog-card{padding:10px 15px}
+#welcome-dialog-overlay .welcome-title{font-size:25px;margin:3px}
+#welcome-dialog-overlay .world-picker-label{margin:5px}
+#welcome-dialog-overlay .welcome-footer-row{margin-top:8px;padding-top:5px}
+#welcome-dialog-overlay .welcome-controls-grid{display:none}
+#welcome-dialog-overlay .world-picker,#welcome-dialog-overlay .level-picker{margin:3px}
+}
+</style><style>
+.touch-ui .howto-keys,.touch-ui #welcome-enter-kbd{display:none}.touch-ui .howto-scroll{touch-action:pan-y}.touch-ui .howto-touch-note{font-size:15px;line-height:1.4}
+</style><style>
+@media(max-height:850px){
+#welcome-dialog-overlay .world-card-blurb,#welcome-dialog-overlay .welcome-footer-row kbd{display:none}
+#welcome-dialog-overlay .welcome-footer-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#welcome-dialog-overlay .welcome-start-btn{min-width:0;width:100%;padding:9px}
+#welcome-dialog-overlay .welcome-start-text{font-size:15px}
+#welcome-dialog-overlay .world-card{padding:6px;min-height:42px}
+}
+</style></head>
   <body>
     <!-- 3D WebGL Canvas Mount -->
     <div id="canvas-container"></div>
