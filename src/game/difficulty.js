@@ -24,7 +24,7 @@ export function loadProgress(world) {
       const p = JSON.parse(raw);
       const max = DIFFICULTY_LEVELS.length - 1;
       const unlocked = Math.min(max, Math.max(0, p.unlocked | 0));
-      return { unlocked, selected: Math.min(unlocked, Math.max(0, p.selected | 0)) };
+      return { unlocked, champion: unlocked === max && p.champion === true, selected: Math.min(unlocked, Math.max(0, p.selected | 0)) };
     }
   } catch {
     // Storage unavailable or corrupt: start fresh

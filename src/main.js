@@ -435,6 +435,7 @@ async function initGame() {
       pill.className = 'level-pill' + (i === progress.selected ? ' active' : '') + (locked ? ' locked' : '');
       pill.disabled = locked;
       pill.textContent = locked ? `🔒 ${lvl.name}` : lvl.name;
+      if (progress.champion && i === DIFFICULTY_LEVELS.length-1) pill.textContent = '★ ' + lvl.name;
       pill.title = locked ? `Win at ${DIFFICULTY_LEVELS[i - 1].name} to unlock` : `Race at ${lvl.name}`;
       pill.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -672,11 +673,13 @@ async function initGame() {
         }
         progress.selected = next;
       } else {
-        unlockMsg = `${raced.name} CONQUERED — TRY ANOTHER WORLD!`;
+        progress.champion = true;
+        const trophies = WORLD_ORDER.filter(key => key === worldKey || loadProgress(key).champion).length;
+        unlockMsg = trophies === WORLD_ORDER.length ? 'ALL WORLDS CONQUERED!' : `CHAMPION • ${trophies}/${WORLD_ORDER.length} WORLDS WON`;
       }
       saveProgress(worldKey, progress);
     } else if (!finishShown) {
-      unlockMsg = place <= 3 ? `WIN TO REACH THE NEXT LEVEL` : '';
+      unlockMsg = progress.selected === DIFFICULTY_LEVELS.length - 1 ? 'WIN TO CLAIM THE WORLD TROPHY' : place <= 3 ? `WIN TO REACH THE NEXT LEVEL` : '';
     }
     if (!finishShown) {
       if (elFinishUnlock) {
